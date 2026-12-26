@@ -1,6 +1,7 @@
 # Spitulnik & Feldman
-[Explore the family archive](https://jss874.github.io/spitulnik-feldman-archive/)
 
-This public edition contains selected historical profiles and four excerpts from New York State indexes. Some identifications are tentative. Private records and recent generations are omitted. Original source websites may mention living relatives.
+[Explore Jayden’s family tree](https://jss874.github.io/spitulnik-feldman-archive/)
 
-Open index.html locally or serve the root directory as a static site. No account or tracking scripts are required.
+This public archive includes living relatives, family recollections and historical documents. Profile notes identify tentative matches. The Maryland birth index opens at the state archive. Other saved excerpts are available in the records directory.
+
+Open index.html locally or serve the root directory as a static site.
