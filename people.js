@@ -2,7 +2,7 @@ const profiles=[
  {
   "name": "Jayden Spitulnik",
   "dates": "2004 · Maryland",
-  "body": "Born in Maryland in 2004, Jayden is the child of Aric Spitulnik and Lisa Feldman. On his father’s side, the Spitulnik and Attman families lived in New York and Pennsylvania. His mother’s side connects the Feldman and Sontheimer families in New York. Jerry’s obituary names Jayden among his grandchildren.",
+  "body": "Born in Maryland in 2004, Jayden is the child of Aric Spitulnik and Lisa Feldman. On his father’s side, the Spitulnik and Attman families lived in New York and Pennsylvania. His mother’s side connects the Feldman and Sontheimer families in New York. Jerry’s obituary names Jayden among his grandchildren. Rylen is his brother.",
   "role": "Starting person",
   "docs": [
    0,
@@ -18,16 +18,16 @@ const profiles=[
   ],
   "more": [
    [
-    "Jerry’s other grandchildren",
-    27
-   ],
-   [
-    "Jerry’s other grandchildren",
+    "First cousins",
     28
    ],
    [
-    "Jerry’s other grandchildren",
+    "First cousins",
     29
+   ],
+   [
+    "First cousins",
+    83
    ]
   ],
   "branch": 0
@@ -35,7 +35,7 @@ const profiles=[
  {
   "name": "Aric Spitulnik",
   "dates": "1970 · Maryland",
-  "body": "Jerry and Lois’s son. Jerry’s obituary lists Aric with Lisa and also names his brother Evan.",
+  "body": "Jerry and Lois’s son. Jerry’s obituary lists Aric with Lisa and also names his brother Evan. Aric and Lisa are Jayden and Rylen’s parents.",
   "role": "Father",
   "docs": [
    0,
@@ -55,7 +55,7 @@ const profiles=[
  {
   "name": "Lisa Spitulnik (Feldman)",
   "dates": "1974 · New York",
-  "body": "Lisa Spitulnik, born Feldman. Jayden identifies Mike Feldman and Laura Sontheimer as her parents.",
+  "body": "Lisa Spitulnik, born Feldman. Jayden identifies Mike Feldman and Laura Sontheimer as her parents. Lisa’s sister Michelle is Josh Feldman’s mother.",
   "role": "Mother",
   "docs": [
    0,
@@ -98,15 +98,19 @@ const profiles=[
   ],
   "more": [
    [
-    "Grandchildren · branch unresolved",
+    "Grandchildren",
+    0
+   ],
+   [
+    "Grandchildren",
     27
    ],
    [
-    "Grandchildren · branch unresolved",
+    "Grandchildren",
     28
    ],
    [
-    "Grandchildren · branch unresolved",
+    "Grandchildren",
     29
    ]
   ],
@@ -135,15 +139,19 @@ const profiles=[
   ],
   "more": [
    [
-    "Grandchildren · branch unresolved",
+    "Grandchildren",
+    0
+   ],
+   [
+    "Grandchildren",
     27
    ],
    [
-    "Grandchildren · branch unresolved",
+    "Grandchildren",
     28
    ],
    [
-    "Grandchildren · branch unresolved",
+    "Grandchildren",
     29
    ]
   ],
@@ -168,7 +176,20 @@ const profiles=[
    "1943 · New York",
    "Possibly Queens"
   ],
-  "more": [],
+  "more": [
+   [
+    "Grandchildren",
+    0
+   ],
+   [
+    "Grandchildren",
+    27
+   ],
+   [
+    "Grandchildren",
+    83
+   ]
+  ],
   "branch": 2
  },
  {
@@ -191,7 +212,20 @@ const profiles=[
    "1945 · New York",
    "The Bronx"
   ],
-  "more": [],
+  "more": [
+   [
+    "Grandchildren",
+    0
+   ],
+   [
+    "Grandchildren",
+    27
+   ],
+   [
+    "Grandchildren",
+    83
+   ]
+  ],
   "branch": 3
  },
  {
@@ -607,11 +641,12 @@ const profiles=[
  {
   "name": "Evan Spitulnik",
   "dates": "Spitulnik family",
-  "body": "Aric’s brother. Florence’s obituary lists Evan among her grandchildren. Jerry’s notice identifies Evan as his son and names Nicolle alongside him.",
+  "body": "Aric’s brother. Florence’s obituary lists Evan among her grandchildren. Jerry’s notice identifies Evan as his son and names Nicolle alongside him. Evan is the father of Sophia and Cole.",
   "role": "Uncle",
   "docs": [
    1,
-   2
+   2,
+   0
   ],
   "parents": [
    3,
@@ -638,84 +673,86 @@ const profiles=[
  },
  {
   "name": "Rylen Spitulnik",
-  "dates": "Jerry’s grandchild",
-  "body": "Jerry’s notice names Rylen among his four grandchildren with Jayden. It does not identify which children belong to Aric and Lisa or Evan and Nicolle. This profile stays with the grandchildren as a group.",
-  "role": "Sibling or first cousin",
+  "dates": "Jayden’s brother",
+  "role": "Brother",
+  "body": "Rylen and Jayden are brothers. Their grandfather Jerry’s obituary names both of them among his four grandchildren.",
+  "parents": [
+   1,
+   2
+  ],
+  "branch": 0,
   "docs": [
+   0,
    1
   ],
-  "parents": [],
-  "partner": null,
-  "facts": [],
   "more": [
    [
-    "Same generation",
-    0
+    "First cousins",
+    28
    ],
    [
-    "Grandparents",
-    3
+    "First cousins",
+    29
    ],
    [
-    "Grandparents",
-    4
+    "First cousins",
+    83
    ]
   ],
-  "branch": 0
+  "facts": [],
+  "partner": null
  },
  {
   "name": "Sophia Spitulnik",
-  "dates": "Jerry’s grandchild",
-  "body": "Jerry’s notice names Sophia among his four grandchildren with Jayden. It does not identify which children belong to Aric and Lisa or Evan and Nicolle. This profile stays with the grandchildren as a group.",
-  "role": "Sibling or first cousin",
+  "dates": "Evan’s child",
+  "role": "First cousin",
+  "body": "Sophia and Cole are Evan’s children and Jayden’s first cousins. Their grandfather Jerry’s obituary names them both.",
+  "parents": [
+   25
+  ],
+  "branch": 0,
   "docs": [
+   0,
    1
   ],
-  "parents": [],
-  "partner": null,
-  "facts": [],
   "more": [
    [
-    "Same generation",
+    "First cousins",
     0
    ],
    [
-    "Grandparents",
-    3
-   ],
-   [
-    "Grandparents",
-    4
+    "First cousins",
+    27
    ]
   ],
-  "branch": 0
+  "facts": [],
+  "partner": null
  },
  {
   "name": "Cole Spitulnik",
-  "dates": "Jerry’s grandchild",
-  "body": "Jerry’s notice names Cole among his four grandchildren with Jayden. It does not identify which children belong to Aric and Lisa or Evan and Nicolle. This profile stays with the grandchildren as a group.",
-  "role": "Sibling or first cousin",
+  "dates": "Evan’s child",
+  "role": "First cousin",
+  "body": "Cole is Sophia’s sibling and Jayden’s first cousin. Jayden identified Evan as their father. Both children appear in Jerry’s obituary.",
+  "parents": [
+   25
+  ],
+  "branch": 0,
   "docs": [
+   0,
    1
   ],
-  "parents": [],
-  "partner": null,
-  "facts": [],
   "more": [
    [
-    "Same generation",
+    "First cousins",
     0
    ],
    [
-    "Grandparents",
-    3
-   ],
-   [
-    "Grandparents",
-    4
+    "First cousins",
+    27
    ]
   ],
-  "branch": 0
+  "facts": [],
+  "partner": null
  },
  {
   "name": "Susan Platt",
@@ -1697,6 +1734,48 @@ const profiles=[
   "facts": [],
   "more": [],
   "branch": 0
+ },
+ {
+  "name": "Michelle",
+  "dates": "Lisa’s sister",
+  "role": "Maternal aunt",
+  "body": "Michelle is Lisa’s sister and Jayden’s maternal aunt. Her son is Josh Feldman.",
+  "parents": [
+   5,
+   6
+  ],
+  "branch": 2,
+  "docs": [
+   0
+  ],
+  "more": [],
+  "facts": [],
+  "partner": null
+ },
+ {
+  "name": "Josh Feldman",
+  "dates": "Michelle’s son",
+  "role": "First cousin",
+  "body": "Josh is Michelle’s son. His mother and Jayden’s mother, Lisa, are sisters.",
+  "parents": [
+   82
+  ],
+  "branch": 2,
+  "docs": [
+   0
+  ],
+  "more": [
+   [
+    "First cousins",
+    0
+   ],
+   [
+    "First cousins",
+    27
+   ]
+  ],
+  "facts": [],
+  "partner": null
  }
 ],
 groups=[
@@ -1774,7 +1853,9 @@ groups=[
   15,
   16,
   17,
-  18
+  18,
+  82,
+  83
  ],
  [
   6,
@@ -1794,7 +1875,7 @@ groups=[
 links={
  "0": [
   "Family account",
-  "Jayden supplied names, family relationships, birth years and places. The family recalls Russian and Polish roots, with possible German and Ukrainian ancestry. Lois’s immigrant grandfather has yet to be identified."
+  "Jayden supplied names, family relationships, birth years and places. The family recalls Russian and Polish roots, with possible German and Ukrainian ancestry. Lois’s immigrant grandfather has yet to be identified. Jayden confirmed that Rylen is his brother, Sophia and Cole are Evan’s children, and Lisa’s sister Michelle is Josh Feldman’s mother."
  ],
  "1": [
   "Jerry E. Spitulnik’s obituary · surname typo",
@@ -2206,10 +2287,10 @@ links={
   "The 1961 Bronx class roster lists Nancy Sontheimer.",
   "https://www.classcreator.com/Bronx-NY-James-Monroe-1961/class_classmates.cfm"
  ],
- "120": [
-  "New York death index · Rose Kaminsky",
+ "107": [
+  "New York death index · Sol J. Spitulnik",
   "",
-  "https://www.newyorkdeathindex.com/people/rose-spitulnik-1963-76029"
+  "https://www.newyorkdeathindex.com/people/sol-spitulnik-1978-52010"
  ],
  "109": [
   "New York death index · Joseph Legumsky",
@@ -2221,10 +2302,10 @@ links={
   "",
   "https://www.newyorkdeathindex.com/people/minnie-k-legumsky-1971-51007"
  ],
- "107": [
-  "New York death index · Sol J. Spitulnik",
+ "120": [
+  "New York death index · Rose Kaminsky",
   "",
-  "https://www.newyorkdeathindex.com/people/sol-spitulnik-1978-52010"
+  "https://www.newyorkdeathindex.com/people/rose-spitulnik-1963-76029"
  ],
  "149": [
   "New York death index · Harry Spitulnik",

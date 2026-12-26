@@ -53,9 +53,9 @@ function render(move){
  $('#hero').hidden=page!=='tree'
  if(page==='tree'){
   const existing=!!$('.pedigree')
-  if(!existing)view.innerHTML=generations(profiles)
+  if(!existing){view.innerHTML=generations(profiles);scaleChart($('.pedigree'),0)}
   if(hash==='p'+id&&ids.includes(id)){
-   if(!existing)$('#member'+id).scrollIntoView({block:'center'})
+
    $('#detail').innerHTML=tree(id)
    if(!story.open)story.showModal()
    story.scrollTop=0
@@ -69,7 +69,7 @@ function render(move){
  }
  if(story.open)story.close()
  if(page==='people'){
- view.innerHTML='<div class="heading"><h2>82 people in the archive</h2><input type="search" placeholder="Search names, places or jobs" aria-label="Search people"></div><div class="grid"></div>'
+ view.innerHTML='<div class="heading"><h2>84 people in the archive</h2><input type="search" placeholder="Search names, places or jobs" aria-label="Search people"></div><div class="grid"></div>'
  const input=$('input')
  input.oninput=()=>{$('.grid').innerHTML=ids.filter(i=>[names[profiles[i].branch],profiles[i].role,profiles[i].name,profiles[i].body,...profiles[i].facts].join(' ').toLowerCase().includes(input.value.toLowerCase())).sort((a,b)=>profiles[a].name.localeCompare(profiles[b].name)).map(i=>card(i)).join('')||'No matches. Try a surname or town.'}
  input.oninput()
@@ -104,10 +104,10 @@ $('#copyPerson').onclick=$('#share').onclick=async e=>{
  const url=location.href.split('#')[0]+(story.open?'#p'+last:location.hash)
  try{await navigator.clipboard.writeText(url);target.textContent='Copied ✓';setTimeout(()=>target.textContent='Copy link ↗',2000)}catch{prompt('Copy this family link',url)}
 }
+installTree(view,profiles)
 onhashchange=()=>render(true)
 render(location.hash.startsWith('#p')&&location.hash!=='#people')
 document.addEventListener('click',event=>{
  const a=event.target.closest('a[href^="#p"]')
  if(!event.defaultPrevented&&a&&a.hash===location.hash&&a.hash!=='#people')render(true)
 })
-installTree(view,profiles)
