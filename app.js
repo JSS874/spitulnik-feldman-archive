@@ -1,3 +1,6 @@
+// Keep shared URLs stable even when opened from older versioned links.
+const baseURL=location.href.split(/[?#]/)[0]
+if(location.search||location.hash==='#tree')history.replaceState(null,'',baseURL+(location.hash==='#tree'?'':location.hash))
 const $=s=>document.querySelector(s), ids=groups.flat(), names=['Spitulnik','Attman','Feldman','Sontheimer'], view=$('#view')
 const events=[
 [1913,19,'Russia to New York','Isadore’s birthplace and Sol’s birth around 1915 suggest a possible migration between those years.'],
@@ -44,16 +47,17 @@ function tree(i){
  (i===0?home():(p.parents.length?row('Parents',p.parents)+stem:'')+row(p.partner?'Selected person & spouse':'Selected person',[i,p.partner].filter(Boolean)))+
  (children.length?stem+row(children.length>1?'Children':'Child',children):'')+
  (siblings.length?'<div class="relatives"><small>Siblings</small><br>'+siblings.map(k=>'<a class="pill" href="#p'+k+'">'+profiles[k].name+' →</a>').join('')+'</div>':'')+
- extra(p)+'</section><article><div class="title"><div class="seal">'+initials+'</div><div><small>'+(i===0?'Tree starting point':p.role+' · Jayden’s tree')+'</small><h2>'+p.name+'</h2><div class="dates">'+p.dates+'</div></div></div><p>'+p.body+'</p><dl>'+p.facts.map((f,j)=>f?'<dt>'+['Born','Lived in','Died','Work'][j]+'</dt><dd>'+f+'</dd>':'').join('')+'</dl><h4>Sources &amp; records</h4>'+
- p.docs.map(record).join('')+'<a class="pill" href="#tree-top" id="return">↑ Back to family tree</a></article></div>'
+ extra(p)+'</section><article><div class="title"><div class="seal">'+initials+'</div><div><small>'+(i===0?'Tree starting point':p.role+' · Jayden’s tree')+'</small><h2>'+p.name+'</h2><div class="dates">'+p.dates+'</div></div></div><p>'+p.body+'</p><dl>'+p.facts.map((f,j)=>f?'<dt>'+['Born','Lived in','Died','Work'][j]+'</dt><dd>'+f+'</dd>':'').join('')+'</dl><details '+(innerWidth>820?'open':'')+'><summary>Sources &amp; records ('+p.docs.length+')</summary>'+
+ p.docs.map(record).join('')+'</details><a class="pill" href="#tree-top" id="return">↑ Back to family tree</a></article></div>'
 }
 function render(move){
  const hash=location.hash.slice(1),id=/^p[0-9]+$/.test(hash)?Number(hash.slice(1)):0,page=['people','timeline','records'].includes(hash)?hash:'tree'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+page))
  $('#hero').hidden=page!=='tree'
  if(page==='tree'){
+  if(hash==='tree')history.replaceState(null,'',baseURL)
   const existing=!!$('.pedigree')
-  if(!existing){view.innerHTML=generations(profiles);scaleChart($('.pedigree'),0)}
+  if(!existing){view.innerHTML=generations(profiles);scaleChart($('.pedigree'),3)}
   if(hash==='p'+id&&ids.includes(id)){
 
    $('#detail').innerHTML=tree(id)
@@ -81,7 +85,7 @@ function render(move){
 }
 const story=$('#story')
 function dismiss(){
- history.replaceState(null,'','#tree')
+ history.replaceState(null,'',baseURL)
  render(false)
 }
 $('#closeStory').onclick=dismiss
@@ -101,7 +105,7 @@ document.addEventListener('click',e=>{
 $('#zoom').onclick=()=>{$('#zoom').textContent=$('dialog img').classList.toggle('large')?'Fit image':'Zoom in'}
 $('#copyPerson').onclick=$('#share').onclick=async e=>{
  const target=e.currentTarget
- const url=location.href.split('#')[0]+(story.open?'#p'+last:location.hash)
+ const url=baseURL+(story.open?'#p'+last:location.hash==='#tree'?'':location.hash)
  try{await navigator.clipboard.writeText(url);target.textContent='Copied ✓';setTimeout(()=>target.textContent='Copy link ↗',2000)}catch{prompt('Copy this family link',url)}
 }
 installTree(view,profiles)
