@@ -51,7 +51,23 @@ function render(move){
  const hash=location.hash.slice(1),id=/^p[0-9]+$/.test(hash)?Number(hash.slice(1)):0,page=['people','timeline','records'].includes(hash)?hash:'tree'
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+page))
  $('#hero').hidden=page!=='tree'
- if(page==='tree')view.innerHTML=tree(ids.includes(id)?id:0)
+ if(page==='tree'){
+  const existing=!!$('.pedigree')
+  if(!existing)view.innerHTML=generations(profiles)
+  if(hash==='p'+id&&ids.includes(id)){
+   if(!existing)$('#member'+id).scrollIntoView({block:'center'})
+   $('#detail').innerHTML=tree(id)
+   if(!story.open)story.showModal()
+   story.scrollTop=0
+   document.title=profiles[id].name+' · Spitulnik & Feldman'
+   return
+  }
+  if(story.open)story.close()
+  document.title='Family tree · Spitulnik & Feldman'
+  if(!existing)scrollTo(0,0)
+  return
+ }
+ if(story.open)story.close()
  if(page==='people'){
  view.innerHTML='<div class="heading"><h2>82 people in the archive</h2><input type="search" placeholder="Search names, places or jobs" aria-label="Search people"></div><div class="grid"></div>'
  const input=$('input')
@@ -61,12 +77,19 @@ function render(move){
  if(page==='timeline')view.innerHTML='<div class="heading"><h2>Through the years</h2></div><article class="events">'+events.map(([year,i,t,d])=>'<a href="#p'+i+'"><i>'+year+'</i><div><h3>'+t+'</h3>'+d+'<br><span class="link">'+profiles[i].name+' →</span></div></a>').join('')+'</article>'
  if(page==='records')view.innerHTML='<div class="heading"><h2>Records &amp; sources</h2></div><article><h3>New York State index excerpts</h3><p>Look for the matching number 41702 on Sol and Florence’s entries. It ties the two names to the same marriage.</p>'+[33,31,32,30].map(record).join('')+'<h4>Explore the original sources</h4><div class="hint">Some entries are tentative matches. Check each person’s story for context.</div>'+Object.keys(links).filter(i=>![30,31,32,33].includes(Number(i))).map(record).join('')+'</article>'
  document.title=(page==='tree'?profiles[last].name:'Family '+page)+' · Spitulnik & Feldman'
- if(move&&page==='tree'&&id>0&&ids.includes(id))$(innerWidth<=820?'article':'.branches').scrollIntoView()
- else scrollTo(0,0)
+ scrollTo(0,0)
 }
+const story=$('#story')
+function dismiss(){
+ history.replaceState(null,'','#tree')
+ render(false)
+}
+$('#closeStory').onclick=dismiss
+story.oncancel=e=>{e.preventDefault();dismiss()}
+view.addEventListener('click',followParent)
 const dialog=$('dialog')
-view.onclick=e=>{
- if(e.target.closest('#return')){e.preventDefault();$('.branches').scrollIntoView();return}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#return')){e.preventDefault();dismiss();return}
  const b=e.target.closest('[data-doc]')
  if(!b)return
  const [name,,,url]=links[b.dataset.doc]
@@ -74,11 +97,12 @@ view.onclick=e=>{
  Object.assign($('dialog img'),{alt:name,src:url,className:''})
  $('#zoom').textContent='Zoom in'
  dialog.showModal()
-}
+})
 $('#zoom').onclick=()=>{$('#zoom').textContent=$('dialog img').classList.toggle('large')?'Fit image':'Zoom in'}
-$('#share').onclick=async()=>{
- const url=location.href.split('#')[0]+($('section')?'#p'+last:location.hash)
- try{await navigator.clipboard.writeText(url);$('#share').textContent='Copied ✓';setTimeout(()=>$('#share').textContent='Copy link ↗',2000)}catch{prompt('Copy this family link',url)}
+$('#copyPerson').onclick=$('#share').onclick=async e=>{
+ const target=e.currentTarget
+ const url=location.href.split('#')[0]+(story.open?'#p'+last:location.hash)
+ try{await navigator.clipboard.writeText(url);target.textContent='Copied ✓';setTimeout(()=>target.textContent='Copy link ↗',2000)}catch{prompt('Copy this family link',url)}
 }
 onhashchange=()=>render(true)
 render(location.hash.startsWith('#p')&&location.hash!=='#people')
@@ -86,9 +110,4 @@ document.addEventListener('click',event=>{
  const a=event.target.closest('a[href^="#p"]')
  if(!event.defaultPrevented&&a&&a.hash===location.hash&&a.hash!=='#people')render(true)
 })
-view.addEventListener('click',event=>{
- if(last===0&&event.target.closest('.card[href="#p0"]')){
-  event.preventDefault()
-  $('article').scrollIntoView()
- }
-},true)
+installTree(view,profiles)
